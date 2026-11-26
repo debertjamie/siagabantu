@@ -1,0 +1,13 @@
+# AWS credentials - JANGAN di-commit
+.aws/
+credentials
+*.pem
+.env
+
+# build & runtime
+build/
+.api_url
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/

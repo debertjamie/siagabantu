@@ -1,0 +1,28 @@
+=== SiagaBantu - deploy #2 (Lambda Function URL + S3), AWS CloudShell us-east-1 ===
+Run at: 2026-11-26 ~06:45Z   Code: commit b4f2ca7 (git clone from GitHub)
+Command: ./scripts/deploy.sh
+Screenshot: deploy-20261126-functionurl-s3.jpg (diambil ulang tanpa kursor dengan menampilkan
+~/deploy-log.txt, yaitu output tee dari run ini)
+
+b4f2ca7 (HEAD -> main, origin/main, origin/HEAD) refactor: tidy comments and drop a one-off helper
+== Akun: 095562223495 | Region: us-east-1 | Role: arn:aws:iam::095562223495:role/LabRole
+[1/5] Membuat bucket siagabantu-requests-095562223495
+[2/5] Mengemas kode Lambda
+[3/5] Membuat Lambda siagabantu-requests-handler dengan LabRole
+[4/5] Membuat Function URL
+[5/5] Memberi izin publik memanggil Function URL
+
+✅ Deploy selesai
+   S3 bucket : arn:aws:s3:::siagabantu-requests-095562223495
+   Lambda    : arn:aws:lambda:us-east-1:095562223495:function:siagabantu-requests-handler
+   API URL   : https://4c55pgdycqfastapczgrrpcb4q0wfijs.lambda-url.us-east-1.on.aws
+Langkah berikutnya: ./scripts/test-api.sh
+deploy_exit=0
+
+=== Uji end-to-end ===
+1. CloudShell ./scripts/test-api.sh (06:46:41Z): test_exit=0
+   CREATE, READ 200, UPDATE 200, UPDATE lompat status 409, validasi 400,
+   LIST 200, DELETE 204, READ setelah delete 404. Sisa objek di requests/: 0.
+   Screenshot: api-test-20261126-cloudshell.jpg (diambil ulang tanpa kursor dari ~/api-test-run.txt)
+2. Laptop (Windows, Git Bash) ./scripts/test-api.sh <API URL> (06:47:01Z):
+   hasil sama, output lengkap di api-test-20261126-134701.txt (jam lokal WIB).

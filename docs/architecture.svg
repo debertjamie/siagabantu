@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" width="1400" height="860" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="860" fill="#ffffff"/>
+
+  <!-- Judul -->
+  <text x="40" y="48" font-size="26" font-weight="700" fill="#111827">SiagaBantu — Arsitektur Serverless (Track C)</text>
+  <text x="40" y="76" font-size="15" fill="#4b5563">Tiket permintaan bantuan logistik posko bencana · Lambda Function URL + Lambda + S3 · AWS Academy Sandbox</text>
+
+  <!-- Pengguna -->
+  <rect x="40" y="150" width="200" height="250" rx="12" fill="#f9fafb" stroke="#9ca3af"/>
+  <text x="140" y="178" font-size="15" font-weight="700" text-anchor="middle" fill="#111827">Pengguna</text>
+  <circle cx="90" cy="215" r="14" fill="#e5e7eb" stroke="#6b7280"/>
+  <rect x="74" y="232" width="32" height="26" rx="8" fill="#e5e7eb" stroke="#6b7280"/>
+  <text x="118" y="222" font-size="13" fill="#111827">Petugas posko</text>
+  <text x="118" y="239" font-size="11" fill="#6b7280">buat permintaan</text>
+  <circle cx="90" cy="295" r="14" fill="#e5e7eb" stroke="#6b7280"/>
+  <rect x="74" y="312" width="32" height="26" rx="8" fill="#e5e7eb" stroke="#6b7280"/>
+  <text x="118" y="302" font-size="13" fill="#111827">Relawan logistik</text>
+  <text x="118" y="319" font-size="11" fill="#6b7280">update status</text>
+  <text x="140" y="372" font-size="12" text-anchor="middle" fill="#374151">HP / laptop · curl / web</text>
+  <text x="140" y="389" font-size="12" text-anchor="middle" fill="#374151">HTTPS + JSON</text>
+
+  <!-- AWS Cloud -->
+  <rect x="290" y="110" width="1070" height="470" rx="14" fill="#fffaf0" stroke="#f59e0b" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="310" y="137" font-size="15" font-weight="700" fill="#b45309">AWS Cloud · Region us-east-1 (AWS Academy Sandbox)</text>
+  <text x="1340" y="137" font-size="12" text-anchor="end" fill="#92400e">Serverless: tanpa VPC / EC2 — layanan dikelola AWS</text>
+
+  <!-- API Gateway -->
+  <rect x="320" y="170" width="260" height="230" rx="12" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="450" y="198" font-size="16" font-weight="700" text-anchor="middle" fill="#5b21b6">Lambda Function URL</text>
+  <text x="450" y="217" font-size="12" text-anchor="middle" fill="#6d28d9">auth NONE · HTTPS publik</text>
+  <g font-size="12" fill="#1f2937" font-family="DejaVu Sans Mono, monospace">
+    <text x="336" y="248">POST   /requests</text>
+    <text x="336" y="267">GET    /requests/{id}</text>
+    <text x="336" y="286">PUT    /requests/{id}</text>
+    <text x="336" y="305">DELETE /requests/{id}</text>
+    <text x="336" y="324" fill="#6b7280">GET    /requests  (list)</text>
+  </g>
+  <line x1="336" y1="338" x2="564" y2="338" stroke="#c4b5fd"/>
+  <text x="336" y="358" font-size="11.5" fill="#374151">• Reserved concurrency 5 (429)</text>
+  <text x="336" y="376" font-size="11.5" fill="#374151">• CORS · TLS (HTTPS) bawaan</text>
+  <text x="336" y="394" font-size="11.5" fill="#374151">• Event payload format 2.0</text>
+
+  <!-- Lambda -->
+  <rect x="680" y="170" width="260" height="230" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="810" y="198" font-size="16" font-weight="700" text-anchor="middle" fill="#9a3412">AWS Lambda</text>
+  <text x="810" y="217" font-size="12" text-anchor="middle" fill="#c2410c">siagabantu-requests-handler</text>
+  <text x="696" y="248" font-size="12" fill="#1f2937">Python 3.12 · 128 MB · timeout 10 s</text>
+  <text x="696" y="270" font-size="12" fill="#1f2937">Router method + rawPath → CRUD</text>
+  <text x="696" y="292" font-size="12" fill="#1f2937">Validasi input &amp; nomor HP</text>
+  <text x="696" y="314" font-size="12" fill="#1f2937">Alur status tiket (409 jika salah)</text>
+  <text x="696" y="336" font-size="12" fill="#1f2937">Optimistic locking (ETag S3)</text>
+  <text x="696" y="358" font-size="12" fill="#1f2937">Samarkan no. HP di daftar</text>
+  <text x="696" y="386" font-size="11.5" fill="#6b7280">env: BUCKET_NAME=siagabantu-…</text>
+
+  <!-- DynamoDB -->
+  <rect x="1040" y="170" width="290" height="230" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="1185" y="198" font-size="16" font-weight="700" text-anchor="middle" fill="#1e40af">Amazon S3</text>
+  <text x="1185" y="217" font-size="12" text-anchor="middle" fill="#1d4ed8">siagabantu-requests-&lt;akun&gt; · privat</text>
+  <rect x="1056" y="230" width="258" height="158" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="1066" y="250" font-size="12" font-weight="700" fill="#1e3a8a">Entitas: Request (Permintaan)</text>
+  <g font-size="11.5" fill="#1f2937" font-family="DejaVu Sans Mono, monospace">
+    <text x="1066" y="270">requests/{requestId}.json</text>
+    <text x="1066" y="287">poskoName, location</text>
+    <text x="1066" y="304">itemName, category</text>
+    <text x="1066" y="321">quantity, unit, urgency</text>
+    <text x="1066" y="338">contactName, contactPhone</text>
+    <text x="1066" y="355">status, notes</text>
+    <text x="1066" y="372">createdAt, updatedAt</text>
+  </g>
+
+  <!-- CloudWatch -->
+  <rect x="680" y="450" width="260" height="100" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="810" y="478" font-size="16" font-weight="700" text-anchor="middle" fill="#065f46">Amazon CloudWatch Logs</text>
+  <text x="810" y="500" font-size="12" text-anchor="middle" fill="#047857">/aws/lambda/siagabantu-…</text>
+  <text x="810" y="520" font-size="12" text-anchor="middle" fill="#047857">log per request · retensi 7 hari</text>
+
+  <!-- IAM -->
+  <rect x="320" y="440" width="300" height="120" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="470" y="466" font-size="16" font-weight="700" text-anchor="middle" fill="#991b1b">IAM / Keamanan</text>
+  <text x="334" y="490" font-size="12" fill="#1f2937">① Resource policy: InvokeFunctionUrl</text>
+  <text x="350" y="506" font-size="12" fill="#1f2937">publik hanya lewat Function URL</text>
+  <text x="334" y="526" font-size="12" fill="#1f2937">② Execution role = LabRole*</text>
+  <text x="350" y="542" font-size="12" fill="#1f2937">(sandbox tidak bisa buat role)</text>
+
+  <!-- Alur data -->
+  <line x1="240" y1="255" x2="316" y2="255" stroke="#1f2937" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="320" y1="300" x2="244" y2="300" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ag)"/>
+  <line x1="580" y1="255" x2="676" y2="255" stroke="#1f2937" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="680" y1="300" x2="584" y2="300" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ag)"/>
+  <line x1="940" y1="255" x2="1036" y2="255" stroke="#1f2937" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="1040" y1="300" x2="944" y2="300" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ag)"/>
+  <line x1="810" y1="400" x2="810" y2="446" stroke="#1f2937" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- label nomor -->
+  <g font-size="12" font-weight="700">
+    <circle cx="278" cy="238" r="11" fill="#1f2937"/><text x="278" y="242" fill="#fff" text-anchor="middle">1</text>
+    <circle cx="628" cy="238" r="11" fill="#1f2937"/><text x="628" y="242" fill="#fff" text-anchor="middle">2</text>
+    <circle cx="988" cy="238" r="11" fill="#1f2937"/><text x="988" y="242" fill="#fff" text-anchor="middle">3</text>
+    <circle cx="988" cy="318" r="11" fill="#6b7280"/><text x="988" y="322" fill="#fff" text-anchor="middle">4</text>
+    <circle cx="628" cy="318" r="11" fill="#6b7280"/><text x="628" y="322" fill="#fff" text-anchor="middle">5</text>
+    <circle cx="278" cy="318" r="11" fill="#6b7280"/><text x="278" y="322" fill="#fff" text-anchor="middle">6</text>
+    <circle cx="830" cy="424" r="11" fill="#1f2937"/><text x="830" y="428" fill="#fff" text-anchor="middle">L</text>
+  </g>
+
+  <!-- IAM arrows -->
+  <path d="M520,440 C560,420 610,410 680,395" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+  <path d="M620,540 C800,600 1100,560 1170,404" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+  <text x="1000" y="575" font-size="11.5" fill="#991b1b">LabRole* → s3:GetObject/PutObject/DeleteObject/List</text>
+  <text x="1340" y="600" font-size="11" text-anchor="end" fill="#6b7280">* atau role bawaan lain yang terdeteksi otomatis</text>
+
+  <!-- Developer / deployment -->
+  <rect x="40" y="430" width="200" height="150" rx="12" fill="#f9fafb" stroke="#9ca3af"/>
+  <text x="140" y="456" font-size="14" font-weight="700" text-anchor="middle" fill="#111827">Deployment (dev)</text>
+  <text x="54" y="480" font-size="11.5" fill="#1f2937">Git repo →</text>
+  <text x="54" y="497" font-size="11.5" fill="#1f2937">scripts/deploy.sh (AWS CLI)</text>
+  <text x="54" y="516" font-size="11.5" fill="#1f2937">kredensial sesi sandbox</text>
+  <text x="54" y="535" font-size="11.5" fill="#1f2937">test-api.sh → bukti</text>
+  <text x="54" y="554" font-size="11.5" fill="#1f2937">teardown.sh → hemat kredit</text>
+  <line x1="240" y1="505" x2="286" y2="505" stroke="#6b7280" stroke-width="2" stroke-dasharray="3 3" marker-end="url(#ag)"/>
+
+  <!-- Legenda alur -->
+  <rect x="40" y="610" width="1320" height="220" rx="12" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="60" y="640" font-size="15" font-weight="700" fill="#111827">Alur request &amp; data</text>
+  <g font-size="13" fill="#1f2937">
+    <text x="60" y="668">1  Klien kirim HTTPS + JSON, mis. POST /requests {posko, barang, jumlah, urgensi}</text>
+    <text x="60" y="692">2  Function URL terima HTTPS, batasi concurrency, teruskan event (payload 2.0) ke Lambda</text>
+    <text x="60" y="716">3  Lambda validasi → PutObject (If-None-Match / If-Match) / GetObject / DeleteObject ke S3</text>
+    <text x="60" y="740">4  S3 kembalikan objek JSON / hasil kondisi (412 → 409)</text>
+    <text x="60" y="764">5  Lambda bentuk respons JSON + kode status (200/201/204/400/404/409)</text>
+    <text x="60" y="788">6  Function URL kirim respons ke klien ·  L  setiap invocation dicatat ke CloudWatch Logs</text>
+  </g>
+  <g font-size="12.5" fill="#374151">
+    <line x1="840" y1="664" x2="890" y2="664" stroke="#1f2937" stroke-width="2.5" marker-end="url(#a)"/>
+    <text x="900" y="668">request / panggilan</text>
+    <line x1="840" y1="692" x2="890" y2="692" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ag)"/>
+    <text x="900" y="696">respons</text>
+    <line x1="840" y1="720" x2="890" y2="720" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+    <text x="900" y="724">izin IAM</text>
+    <text x="840" y="760" font-size="12.5" fill="#374151">Status tiket: BARU → DIPROSES → DIKIRIM → DITERIMA</text>
+    <text x="840" y="780" font-size="12.5" fill="#374151">(BARU/DIPROSES → DIBATALKAN)</text>
+    <text x="840" y="808" font-size="12" fill="#6b7280">Biaya idle ≈ $0 · semua bayar per request</text>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+=== SiagaBantu - fallback design probe (AWS CloudShell, us-east-1) ===
+Run at: 2026-11-26T06:31:45Z
+Script: scripts/probe-fallback.sh (md5 88faef41f35e57e8b32e5596f8b35962, same in CloudShell)
+Throwaway resources: bucket siagabantu-probe-095562223495-26530, function siagabantu-probe-fn
+Screenshots: probe-fallback-20261126-1..5.jpg (account email blurred)
+
+Step                                                   Result
+s3api create-bucket                                    exit=0  ALLOWED
+s3api put-object / get-object (CLI)                    exit=0  ALLOWED
+lambda create-function (python3.12, role LabRole)      exit=0  ALLOWED ("Pending" -> Active)
+lambda put-function-concurrency 5                      exit=0  ALLOWED {"ReservedConcurrentExecutions": 5}
+lambda create-function-url-config (auth NONE, CORS)    exit=0  ALLOWED
+  -> https://5bqtptlxslgzr3azqujbzi5gke0dvipn.lambda-url.us-east-1.on.aws/ (deleted)
+lambda add-permission lambda:InvokeFunctionUrl (*)     exit=0  ALLOWED
+lambda add-permission lambda:InvokeFunction (via URL)  exit=0  ALLOWED
+curl GET  <url>/requests/abc                           HTTP 200
+  {"method": "GET", "rawPath": "/requests/abc", "s3_read": "{\"ok\":true}", "s3_list": ["requests/probe.json"]}
+curl PUT  <url>/requests/abc                           HTTP 200
+  {"method": "PUT", "rawPath": "/requests/abc", "s3_read": "{\"ok\":true}", "s3_list": ["requests/probe.json"]}
+  -> the function (running as LabRole) can PutObject, GetObject and ListObjectsV2 on S3.
+
+Cleanup
+lambda delete-function                                 exit=0 (StatusCode 204)
+logs delete-log-group                                  exit=0
+s3 rm --recursive (2 objects)                          exit=0
+s3api delete-bucket                                    exit=0
+verify: probe buckets [] / probe functions []          exit=0
+
+Totals: 15 steps exit=0, 0 failed.
+Conclusion: Lambda Function URL + S3 works in this sandbox with LabRole, including
+public URL invocation, path/method in the event (rawPath, requestContext.http.method),
+S3 read/write/list from Lambda, and reserved concurrency as a throttle.
+Compare: dynamodb:CreateTable is DENIED (deploy-attempt-20261126.txt).

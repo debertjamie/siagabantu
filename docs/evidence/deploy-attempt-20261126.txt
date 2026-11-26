@@ -1,0 +1,24 @@
+=== SiagaBantu - deploy attempt #1 (AWS CloudShell, us-east-1) ===
+Run at: 2026-11-26T06:29Z   Code: commit 601d5d0 (git clone from GitHub)
+Command: ./scripts/deploy.sh 2>&1 | tee ~/deploy-log.txt
+Note: email in the ARN has been redacted.
+
+== Akun: 095562223495 | Region: us-east-1 | Role: arn:aws:iam::095562223495:role/LabRole
+[1/5] Membuat tabel SiagaBantuRequests (on-demand)
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the CreateTable
+operation: User: arn:aws:sts::095562223495:assumed-role/voclabs/user5478241=<redacted>
+is not authorized to perform: dynamodb:CreateTable on resource:
+arn:aws:dynamodb:us-east-1:095562223495:table/SiagaBantuRequests because no
+identity-based policy allows the dynamodb:CreateTable action
+deploy_exit=254
+
+Post-check (nothing was created):
+$ aws dynamodb list-tables          -> {"TableNames": []}
+$ aws lambda list-functions (siagabantu*) -> []
+
+=== Result ===
+dynamodb:ListTables  : ALLOWED   (see cloudshell-access-check-20261126.txt)
+dynamodb:CreateTable : DENIED    (no identity-based policy allows it)
+The script stopped at step 1 (set -e), so Lambda and API Gateway were not attempted.
+Screenshot: deploy-attempt-20261126-createtable-denied.jpg (email redacted/blurred).

@@ -1,0 +1,54 @@
+=== SiagaBantu - service access check (AWS CloudShell, us-east-1) ===
+Lab: AWS Academy Cloud Foundations [183264] - Sandbox (Sandbox Lingkungan Hidup)
+Run at: 2026-11-26T06:25:47Z
+Note: email in the STS identity has been redacted. All commands are read-only.
+Command:
+  for c in 'sts get-caller-identity' 'dynamodb list-tables' 'apigateway get-rest-apis' \
+           'apigatewayv2 get-apis' 'lambda list-functions --query Functions[].FunctionName' \
+           's3api list-buckets --query Buckets[].Name'; do
+    echo "### aws $c"; aws $c --region us-east-1 2>&1 | sed -E 's/=[^" ]*@[^" ]*/=<redacted>/g'
+    echo "exit=${PIPESTATUS[0]}"; done
+
+### aws sts get-caller-identity
+{
+    "UserId": "AROARMP7TZ6D5M3KZ5Y6Q:user5478241=<redacted>",
+    "Account": "095562223495",
+    "Arn": "arn:aws:sts::095562223495:assumed-role/voclabs/user5478241=<redacted>"
+}
+exit=0
+### aws dynamodb list-tables
+{
+    "TableNames": []
+}
+exit=0
+### aws apigateway get-rest-apis
+{
+    "items": []
+}
+exit=0
+### aws apigatewayv2 get-apis
+{
+    "Items": []
+}
+exit=0
+### aws lambda list-functions --query Functions[].FunctionName
+[
+    "c225494a5690982l18715945t1w0-VSCodeUpdaterFunction-cKnmSiPh9m97",
+    "c225494a5690982l18715945t-VSCodeGetVPCCidrFunction-pTTV9LicPh73",
+    "c225494a5690982l18715945t-GenerateRandomCharacters-aJYQfKdIooQT"
+]
+exit=0
+### aws s3api list-buckets --query Buckets[].Name
+[]
+exit=0
+
+=== Result ===
+DynamoDB (ListTables)            : ALLOWED
+API Gateway REST (GetRestApis)   : ALLOWED
+API Gateway HTTP (apigatewayv2)  : ALLOWED (CloudShell CLI v2 supports it)
+Lambda (ListFunctions)           : ALLOWED (3 lab-provisioned functions only)
+S3 (ListBuckets)                 : ALLOWED
+Conclusion: read access to every service in the current design works, so the
+Lambda Function URL + S3 fallback is not needed. List access does not prove create
+access (CreateTable / CreateApi); that is only proven by the first deploy.
+Screenshots: cloudshell-access-check-20261126-1.jpg, -2.jpg (account email blurred).

@@ -1,0 +1,43 @@
+# Output ./scripts/check-connectivity.sh di AWS CloudShell (us-east-1), email disamarkan.
+# Disalin dari layar terminal; screenshot asli: connectivity-20261126-065730-1..3.jpg
+=== SiagaBantu - cek konektivitas AWS (2026-11-26T06:57:30Z) ===
+
+--- 1. Identitas (STS) ---
+{
+    "UserId": "AROARMP7TZ6D5M3KZ5Y6Q:user5478241=<redacted> ",
+    "Account": "095562223495",
+    "Arn": "arn:aws:sts::095562223495:assumed-role/voclabs/user5478241=<redacted> "
+}
+
+--- 2. Region aktif ---
+us-east-1
+
+--- 3. IAM role untuk Lambda (terpilih: LabRole) ---
+{
+    "Name": "LabRole",
+    "Arn": "arn:aws:iam::095562223495:role/LabRole",
+    "Created": "2026-11-26T06:11:34+00:00"
+}
+Role lain yang bisa dipakai Lambda:
+[
+    "c225494a5690982l18715945t-GenerateRandomCharactersL-l3Rtqe5ZgPNF",
+    "c225494a5690982l18715945t-VSCodeGetVPCCIDRLambdaRol-g0kzZfvGNcHJ",
+    "c225494a5690982l18715945t1w0955-VSCodeSGUpdaterRole-oUUIQuQaB3bW",
+    "LabRole"
+]
+
+--- 4. Akses S3 ---
+[
+    "siagabantu-requests-095562223495"
+]
+
+--- 5. Akses Lambda ---
+[
+    "c225494a5690982l18715945t1w0-VSCodeUpdaterFunction-cKnmSiPh9m97",
+    "c225494a5690982l18715945t-VSCodeGetVPCCidrFunction-pTTV9LicPh73",
+    "siagabantu-requests-handler",
+    "c225494a5690982l18715945t-GenerateRandomCharacters-aJYQfKdIooQT"
+]
+
+--- 6. Function URL SiagaBantu (jika sudah deploy) ---
+"https://4c55pgdycqfastapczgrrpcb4q0wfijs.lambda-url.us-east-1.on.aws/"

@@ -1,0 +1,51 @@
+=== SiagaBantu - uji API https://fydw73lpyzqfuiwbkiwbygz44i0vbvcu.lambda-url.us-east-1.on.aws (2026-12-04T08:13:15Z) ===
+
+### 1. CREATE
+{"poskoName": "Posko Banjir Kampung Melayu", "location": "Jatinegara, Jakarta Timur", "itemName": "Nasi bungkus", "category": "PANGAN", "quantity": 200, "unit": "bungkus", "urgency": "KRITIS", "contactName": "Bu Rina", "contactPhone": "081234567890", "requestId": "fb4b1d02-059e-4944-a97e-558b2911cb94", "status": "BARU", "createdAt": "2026-12-04T08:13:16+00:00", "updatedAt": "2026-12-04T08:13:16+00:00"}
+<<< HTTP 201
+requestId = fb4b1d02-059e-4944-a97e-558b2911cb94
+
+### 2. READ
+
+>>> GET /requests/fb4b1d02-059e-4944-a97e-558b2911cb94
+{"poskoName": "Posko Banjir Kampung Melayu", "location": "Jatinegara, Jakarta Timur", "itemName": "Nasi bungkus", "category": "PANGAN", "quantity": 200, "unit": "bungkus", "urgency": "KRITIS", "contactName": "Bu Rina", "contactPhone": "081234567890", "requestId": "fb4b1d02-059e-4944-a97e-558b2911cb94", "status": "BARU", "createdAt": "2026-12-04T08:13:16+00:00", "updatedAt": "2026-12-04T08:13:16+00:00"}
+<<< HTTP 200 (0.082478s)
+
+### 3. UPDATE (status)
+
+>>> PUT /requests/fb4b1d02-059e-4944-a97e-558b2911cb94
+    body: {"status":"DIPROSES","notes":"Disiapkan dapur umum RW 05"}
+{"poskoName": "Posko Banjir Kampung Melayu", "location": "Jatinegara, Jakarta Timur", "itemName": "Nasi bungkus", "category": "PANGAN", "quantity": 200, "unit": "bungkus", "urgency": "KRITIS", "contactName": "Bu Rina", "contactPhone": "081234567890", "requestId": "fb4b1d02-059e-4944-a97e-558b2911cb94", "status": "DIPROSES", "createdAt": "2026-12-04T08:13:16+00:00", "updatedAt": "2026-12-04T08:13:19+00:00", "notes": "Disiapkan dapur umum RW 05"}
+<<< HTTP 200 (0.133507s)
+
+### 3b. UPDATE ditolak (lompat status)
+
+>>> PUT /requests/fb4b1d02-059e-4944-a97e-558b2911cb94
+    body: {"status":"BARU"}
+{"message": "Transisi status DIPROSES -> BARU tidak diizinkan", "allowed": ["DIBATALKAN", "DIKIRIM"]}
+<<< HTTP 409 (0.057790s)
+
+### 3c. Validasi ditolak
+
+>>> POST /requests
+    body: {"poskoName":"X","quantity":-1}
+{"message": "Field wajib belum diisi: location, itemName, category, unit, urgency, contactName, contactPhone; quantity harus bilangan bulat 1–1.000.000"}
+<<< HTTP 400 (0.021894s)
+
+### LIST (bonus)
+
+>>> GET /requests?urgency=KRITIS
+{"count": 1, "items": [{"poskoName": "Posko Banjir Kampung Melayu", "location": "Jatinegara, Jakarta Timur", "itemName": "Nasi bungkus", "category": "PANGAN", "quantity": 200, "unit": "bungkus", "urgency": "KRITIS", "contactName": "Bu Rina", "contactPhone": "0812*****890", "requestId": "fb4b1d02-059e-4944-a97e-558b2911cb94", "status": "DIPROSES", "createdAt": "2026-12-04T08:13:16+00:00", "updatedAt": "2026-12-04T08:13:19+00:00", "notes": "Disiapkan dapur umum RW 05"}]}
+<<< HTTP 200 (0.364815s)
+
+### 4. DELETE
+
+>>> DELETE /requests/fb4b1d02-059e-4944-a97e-558b2911cb94
+
+<<< HTTP 204 (0.113819s)
+
+### 5. READ setelah delete (harus 404)
+
+>>> GET /requests/fb4b1d02-059e-4944-a97e-558b2911cb94
+{"message": "Permintaan fb4b1d02-059e-4944-a97e-558b2911cb94 tidak ditemukan"}
+<<< HTTP 404 (0.054428s)

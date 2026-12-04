@@ -1,0 +1,29 @@
+=== SiagaBantu - uji ketahanan (2026-12-04T08:14:56Z) ===
+PASS  Buat tiket uji (201)
+
+### 1. Persistensi: data tetap ada setelah Lambda restart
+PASS  Baca tiket setelah restart (200)
+PASS  Isi tiket tidak berubah ({"poskoName": "Posko Uji", "location": "Cianjur", "itemName": "Selimut", "category": "SANDANG", "quantity": 10, "unit": "lembar", "urgency": "TINGGI", "contactName": "Bu Rina", "contactPhone": "081234567890", "requestId": "f486314e-444c-432d-9877-501d247caebe", "status": "BARU", "createdAt": "2026-12-04T08:14:56+00:00", "updatedAt": "2026-12-04T08:14:56+00:00"})
+
+### 2. Keamanan
+PASS  Baca tanpa API key ditolak (401)
+PASS  Hapus dengan key salah ditolak (401)
+PASS  Input tidak valid ditolak (400)
+PASS  Path traversal ditolak AWS (400)
+PASS  ID tidak sah ditolak aplikasi (404)
+PASS  Daftar publik menyamarkan nomor HP (0)
+PASS  Akses langsung ke S3 ditolak (403)
+
+### 3. Gangguan: Lambda dihentikan (concurrency 0), lalu dipulihkan
+PASS  API tidak tersedia (429)
+PASS  API pulih (200)
+
+### 4. Bencana: Lambda terhapus, lalu deploy ulang
+PASS  API hilang (403)
+PASS  deploy.sh berhasil (0)
+PASS  Tiket lama terbaca dari Lambda baru (200)
+PASS  Isi tiket tidak berubah ({"poskoName": "Posko Uji", "location": "Cianjur", "itemName": "Selimut", "category": "SANDANG", "quantity": 10, "unit": "lembar", "urgency": "TINGGI", "contactName": "Bu Rina", "contactPhone": "081234567890", "requestId": "f486314e-444c-432d-9877-501d247caebe", "status": "BARU", "createdAt": "2026-12-04T08:14:56+00:00", "updatedAt": "2026-12-04T08:14:56+00:00"})
+Waktu pulih: 21 detik
+PASS  Hapus tiket uji (204)
+
+Gagal: 0

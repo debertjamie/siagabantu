@@ -57,6 +57,8 @@ Tidak ada biaya per jam saat sistem tidak dipakai. Harga di atas bersifat indika
 - [x] `connectivity-*.txt` (STS identity, LabRole, akses S3/Lambda): `connectivity-20261126-065730.txt` + 3 screenshot
 - [x] Screenshot bucket S3 (privat): `console-20261126-6-s3-block-public-access.jpg`
 - [x] Screenshot Lambda + role LabRole + env `BUCKET_NAME` + Function URL + concurrency 5: `console-20261126-1..5-lambda-*.jpg`
-- [x] `api-test-*.txt` (201, 200, 200, 409, 400, 200, 204, 404): `api-test-20261126-134701.txt`
+- [x] `api-test-*.txt` (201, 200, 200, 409, 400, 200, 204, 404): `api-test-20261204-081315.txt` (versi dengan API key)
 - [x] Screenshot objek `requests/*.json` di S3: `console-20261126-7-s3-requests-object.jpg`
 - [x] Screenshot CloudWatch log stream: `console-20261126-8/9-cloudwatch-*.jpg`
+- [x] Uji persistensi, keamanan, dan pemulihan: `resilience-test-20261204-081456.txt` + 2 screenshot
+- [x] Deploy versi akhir dan retensi log 7 hari: `deploy-20261204.txt`

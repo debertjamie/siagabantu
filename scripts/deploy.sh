@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Deploy SiagaBantu: S3 -> Lambda -> Function URL.
-# DynamoDB & API Gateway ditolak di sandbox, lihat docs/evidence/deploy-attempt-20261126.txt
+# dynamodb:CreateTable ditolak di sandbox, lihat docs/evidence/deploy-attempt-20261126.txt
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/config.sh
@@ -30,6 +30,10 @@ with zipfile.ZipFile("build/function.zip", "w", zipfile.ZIP_DEFLATED) as z:
     z.write("src/lambda_function.py", "lambda_function.py")
 PY
 
+# API key dibuat sekali dan disimpan di .api_key (tidak ikut di-commit)
+[[ -s .api_key ]] || (umask 077; python3 -c 'import secrets; print(secrets.token_hex(24))' > .api_key)
+ENV_VARS="Variables={BUCKET_NAME=$BUCKET_NAME,API_KEY=$(cat .api_key)}"
+
 # --- 3. Lambda
 if aws lambda get-function --function-name "$FUNCTION_NAME" >/dev/null 2>&1; then
   echo "[3/5] Memperbarui kode Lambda $FUNCTION_NAME"
@@ -37,7 +41,7 @@ if aws lambda get-function --function-name "$FUNCTION_NAME" >/dev/null 2>&1; the
     --zip-file fileb://build/function.zip >/dev/null
   aws lambda wait function-updated --function-name "$FUNCTION_NAME"
   aws lambda update-function-configuration --function-name "$FUNCTION_NAME" \
-    --environment "Variables={BUCKET_NAME=$BUCKET_NAME}" >/dev/null
+    --environment "$ENV_VARS" >/dev/null
   aws lambda wait function-updated --function-name "$FUNCTION_NAME"
 else
   echo "[3/5] Membuat Lambda $FUNCTION_NAME dengan LabRole"
@@ -48,7 +52,7 @@ else
     --role "$ROLE_ARN" \
     --zip-file fileb://build/function.zip \
     --timeout 10 --memory-size 128 \
-    --environment "Variables={BUCKET_NAME=$BUCKET_NAME}" \
+    --environment "$ENV_VARS" \
     --tags "$TAGS" >/dev/null
   aws lambda wait function-active --function-name "$FUNCTION_NAME"
 fi
@@ -63,7 +67,7 @@ aws lambda put-function-concurrency --function-name "$FUNCTION_NAME" \
   --reserved-concurrent-executions "$RESERVED_CONCURRENCY" >/dev/null
 
 # --- 4. Function URL
-CORS='AllowOrigins=*,AllowMethods=GET,POST,PUT,DELETE,AllowHeaders=content-type'
+CORS='AllowOrigins=*,AllowMethods=GET,POST,PUT,DELETE,AllowHeaders=content-type,x-api-key'
 if aws lambda get-function-url-config --function-name "$FUNCTION_NAME" >/dev/null 2>&1; then
   echo "[4/5] Function URL sudah ada, memperbarui CORS"
   aws lambda update-function-url-config --function-name "$FUNCTION_NAME" --auth-type NONE --cors "$CORS" >/dev/null
@@ -92,5 +96,6 @@ cat <<EOF
    S3 bucket : arn:aws:s3:::$BUCKET_NAME
    Lambda    : $LAMBDA_ARN
    API URL   : $API_URL
+   API key   : tersimpan di .api_key (kirim lewat header x-api-key)
 Langkah berikutnya: ./scripts/test-api.sh
 EOF

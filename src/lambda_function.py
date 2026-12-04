@@ -7,10 +7,12 @@ Route (Lambda Function URL, payload format 2.0):
     GET    /requests          -> daftar (opsional ?status=, ?urgency=)  [bonus]
 
 Penyimpanan: S3, satu file JSON per tiket di requests/{requestId}.json.
-Awalnya DynamoDB + API Gateway, tapi keduanya ditolak di sandbox.
+Semua route butuh header x-api-key, kecuali GET /requests (nomor HP disamarkan).
 Role eksekusi: LabRole (batasan AWS Academy).
 """
 
+import base64
+import hmac
 import json
 import os
 import re
@@ -21,6 +23,7 @@ import boto3
 from botocore.exceptions import ClientError
 
 BUCKET_NAME = os.environ.get("BUCKET_NAME", "")
+API_KEY = os.environ.get("API_KEY", "")
 PREFIX = "requests/"
 _s3 = None
 
@@ -60,9 +63,9 @@ def save_item(item, **condition):
 
 
 # --- aturan data
-CATEGORIES = {"PANGAN", "AIR_BERSIH", "MEDIS", "SANDANG", "HUNIAN", "KEBERSIHAN", "LAINNYA"}
-URGENCIES = {"KRITIS", "TINGGI", "SEDANG", "RENDAH"}
-STATUSES = {"BARU", "DIPROSES", "DIKIRIM", "DITERIMA", "DIBATALKAN"}
+CATEGORIES = ("PANGAN", "AIR_BERSIH", "MEDIS", "SANDANG", "HUNIAN", "KEBERSIHAN", "LAINNYA")
+URGENCIES = ("KRITIS", "TINGGI", "SEDANG", "RENDAH")
+STATUSES = ("BARU", "DIPROSES", "DIKIRIM", "DITERIMA", "DIBATALKAN")
 
 # Alur status yang sah (tiket tidak boleh "lompat mundur").
 TRANSITIONS = {
@@ -105,12 +108,11 @@ def mask_phone(phone):
 
 def parse_body(event):
     raw = event.get("body") or "{}"
-    if event.get("isBase64Encoded"):
-        import base64
-        raw = base64.b64decode(raw).decode("utf-8")
     try:
+        if event.get("isBase64Encoded"):
+            raw = base64.b64decode(raw).decode("utf-8")
         data = json.loads(raw)
-    except json.JSONDecodeError:
+    except ValueError:
         raise ValidationError("Body harus JSON yang valid.")
     if not isinstance(data, dict):
         raise ValidationError("Body harus berupa objek JSON.")
@@ -135,7 +137,7 @@ def validate_fields(data, partial=False):
         q = data["quantity"]
         if isinstance(q, bool) or not isinstance(q, int) or q <= 0 or q > 1_000_000:
             errors.append("quantity harus bilangan bulat 1–1.000.000")
-    if "contactPhone" in data and not PHONE_RE.match(str(data["contactPhone"])):
+    if "contactPhone" in data and not (isinstance(data["contactPhone"], str) and PHONE_RE.fullmatch(data["contactPhone"])):
         errors.append("contactPhone harus nomor HP Indonesia, mis. 081234567890")
     for f in ("poskoName", "location", "itemName", "unit", "contactName", "notes"):
         if f in data and (not isinstance(data[f], str) or len(data[f]) > 200):
@@ -244,9 +246,16 @@ def resolve_route(event):
     return f"{method} {event.get('rawPath')}", None
 
 
+def authorized(event):
+    key = (event.get("headers") or {}).get("x-api-key", "")
+    return bool(API_KEY) and hmac.compare_digest(key.encode(), API_KEY.encode())
+
+
 def lambda_handler(event, context):
     route, request_id = resolve_route(event)
     print(json.dumps({"route": route, "requestId": request_id}))  # -> CloudWatch Logs
+    if route != "GET /requests" and not authorized(event):
+        return response(401, {"message": "Header x-api-key tidak ada atau salah"})
     try:
         if route == "POST /requests":
             return create_request(event)

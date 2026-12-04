@@ -17,6 +17,7 @@ os.environ.setdefault("AWS_SECRET_ACCESS_KEY", "test")
 import lambda_function as lf  # noqa: E402
 
 BUCKET = "siagabantu-test-bucket"
+KEY = "kunci-test"
 SAMPLE = {
     "poskoName": "Posko Banjir Kampung Melayu",
     "location": "Jatinegara, Jakarta Timur",
@@ -35,13 +36,14 @@ def bucket():
     with mock_aws():
         s3 = boto3.client("s3", region_name="us-east-1")
         s3.create_bucket(Bucket=BUCKET)
-        lf.BUCKET_NAME, lf._s3 = BUCKET, s3
+        lf.BUCKET_NAME, lf._s3, lf.API_KEY = BUCKET, s3, KEY
         yield s3
         lf._s3 = None
 
 
-def call(method, path, body=None, qs=None):
+def call(method, path, body=None, qs=None, key=KEY):
     ev = {"rawPath": path, "requestContext": {"http": {"method": method}},
+          "headers": {"x-api-key": key} if key else {},
           "queryStringParameters": qs, "body": json.dumps(body) if body is not None else None}
     res = lf.lambda_handler(ev, None)
     return res["statusCode"], json.loads(res["body"])
@@ -122,8 +124,29 @@ def test_list_sorted_by_urgency_and_masks_phone():
 
 
 def test_bad_json_unknown_route_and_unsafe_id():
-    ev = {"rawPath": "/requests", "requestContext": {"http": {"method": "POST"}}, "body": "{bukan json"}
+    ev = {"rawPath": "/requests", "requestContext": {"http": {"method": "POST"}},
+          "headers": {"x-api-key": KEY}, "body": "{bukan json"}
     assert lf.lambda_handler(ev, None)["statusCode"] == 400
+    assert lf.lambda_handler({**ev, "body": "/w==", "isBase64Encoded": True}, None)["statusCode"] == 400
     assert call("PATCH", "/x")[0] == 404
     assert call("GET", "/requests/..%2F..%2Fetc")[0] == 404
     assert call("GET", "/requests/a/b")[0] == 404
+
+
+def test_wrong_types_are_rejected_and_list_keeps_working():
+    for bad in ({"category": ["PANGAN"]}, {"contactPhone": 6281234567890}, {"urgency": {}}):
+        assert call("POST", "/requests", {**SAMPLE, **bad})[0] == 400
+    assert call("GET", "/requests") == (200, {"count": 0, "items": []})
+
+
+def test_api_key_required_except_for_public_list(monkeypatch):
+    _, created = call("POST", "/requests", SAMPLE)
+    path = f"/requests/{created['requestId']}"
+    for key in (None, "salah"):
+        assert call("POST", "/requests", SAMPLE, key=key)[0] == 401
+        assert call("GET", path, key=key)[0] == 401
+        assert call("PUT", path, {"notes": "x"}, key=key)[0] == 401
+        assert call("DELETE", path, key=key)[0] == 401
+    assert call("GET", "/requests", key=None)[1]["count"] == 1
+    monkeypatch.setattr(lf, "API_KEY", "")  # lupa diset: tolak, jangan terbuka
+    assert call("GET", path, key="")[0] == 401

@@ -14,5 +14,5 @@ if aws s3api head-bucket --bucket "$BUCKET_NAME" >/dev/null 2>&1; then
   aws s3 rm "s3://$BUCKET_NAME" --recursive >/dev/null
   aws s3api delete-bucket --bucket "$BUCKET_NAME" && echo "Bucket dihapus"
 fi
-rm -f .api_url
+rm -f .api_url .api_key
 echo "Selesai."

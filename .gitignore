@@ -7,6 +7,7 @@ credentials
 # build & runtime
 build/
 .api_url
+.api_key
 __pycache__/
 .pytest_cache/
 *.pyc

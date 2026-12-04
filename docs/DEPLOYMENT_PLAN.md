@@ -7,18 +7,19 @@
 | Region | `us-east-1` |
 | IAM | `LabRole` atau role bawaan lain (tidak bisa membuat role baru) |
 | Alat | AWS CloudShell (AWS CLI v2, Python 3, Git, curl); terminal bawaan lab memakai CLI lama tanpa region default |
-| Layanan | Lambda + Function URL, S3, CloudWatch Logs (DynamoDB `CreateTable` ditolak, API Gateway tidak diizinkan) |
+| Layanan | Lambda + Function URL, S3, CloudWatch Logs (`dynamodb:CreateTable` ditolak) |
 | Kredensial | Otomatis di CloudShell (sesi console lab) |
 
 ## 2. Urutan langkah
 | # | Langkah | Perintah | Bukti yang diambil |
 |---|---|---|---|
-| 0 | Unit test lokal | `pytest -q` | output test (8 passed) |
+| 0 | Unit test lokal | `pytest -q` | output test (10 passed) |
 | 1 | Start sandbox, buka Console → CloudShell `us-east-1`, `git clone` repo | - | screenshot sandbox aktif + saldo kredit |
 | 2 | Cek konektivitas | `./scripts/check-connectivity.sh` | `docs/evidence/connectivity-*.txt` + screenshot |
 | 3 | Deploy | `./scripts/deploy.sh` | output terminal (ARN bucket, ARN Lambda, Function URL) |
 | 4 | Verifikasi di Console | - | screenshot bucket S3, Lambda (tab *Configuration → Permissions* menampilkan LabRole, *Function URL*, *Concurrency*) |
 | 5 | Uji end-to-end | `./scripts/test-api.sh` | `docs/evidence/api-test-*.txt` |
+| 5b | Uji persistensi, keamanan, pemulihan | `./scripts/test-resilience.sh` | `docs/evidence/resilience-test-*.txt` |
 | 6 | Cek data & log | Console S3 folder `requests/`, CloudWatch log stream | screenshot |
 | 7 | Commit bukti | `git add docs/evidence && git commit` | riwayat commit |
 | 8 | Teardown (setelah dinilai) | `./scripts/teardown.sh` | - |
@@ -48,7 +49,7 @@ Tidak ada biaya per jam saat sistem tidak dipakai. Harga di atas bersifat indika
 | `LabRole` tidak punya izin tertentu | Sudah diuji: `scripts/probe-fallback.sh` (S3, Lambda, Function URL, concurrency) |
 | Daftar tiket lambat bila data besar | Wajar untuk skala tugas; pindah ke database berindeks bila diizinkan |
 | Runtime `python3.12` tidak tersedia | Ganti `RUNTIME` di `scripts/config.sh` (misal `python3.11`) |
-| API publik disalahgunakan | Reserved concurrency sekarang; Function URL `AWS_IAM` atau autentikasi di tahap berikutnya |
+| API publik disalahgunakan | API key + reserved concurrency; Cognito/JWT di tahap berikutnya |
 
 ## 6. Checklist bukti (Deliverable 4)
 - [x] Screenshot sandbox aktif + sisa kredit: `sandbox-20261126-1-lab-active.jpg` (lab aktif, timer 2:01), `sandbox-20261126-2-billing-cost.jpg` (Billing month-to-date $0.00). Halaman sandbox ini tidak menampilkan saldo kredit.

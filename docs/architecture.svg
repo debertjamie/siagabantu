@@ -38,7 +38,7 @@
   <!-- API Gateway -->
   <rect x="320" y="170" width="260" height="230" rx="12" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
   <text x="450" y="198" font-size="16" font-weight="700" text-anchor="middle" fill="#5b21b6">Lambda Function URL</text>
-  <text x="450" y="217" font-size="12" text-anchor="middle" fill="#6d28d9">auth NONE · HTTPS publik</text>
+  <text x="450" y="217" font-size="12" text-anchor="middle" fill="#6d28d9">HTTPS publik · header x-api-key</text>
   <g font-size="12" fill="#1f2937" font-family="DejaVu Sans Mono, monospace">
     <text x="336" y="248">POST   /requests</text>
     <text x="336" y="267">GET    /requests/{id}</text>
@@ -57,11 +57,11 @@
   <text x="810" y="217" font-size="12" text-anchor="middle" fill="#c2410c">siagabantu-requests-handler</text>
   <text x="696" y="248" font-size="12" fill="#1f2937">Python 3.12 · 128 MB · timeout 10 s</text>
   <text x="696" y="270" font-size="12" fill="#1f2937">Router method + rawPath → CRUD</text>
-  <text x="696" y="292" font-size="12" fill="#1f2937">Validasi input &amp; nomor HP</text>
+  <text x="696" y="292" font-size="12" fill="#1f2937">Cek API key, validasi input</text>
   <text x="696" y="314" font-size="12" fill="#1f2937">Alur status tiket (409 jika salah)</text>
   <text x="696" y="336" font-size="12" fill="#1f2937">Optimistic locking (ETag S3)</text>
   <text x="696" y="358" font-size="12" fill="#1f2937">Samarkan no. HP di daftar</text>
-  <text x="696" y="386" font-size="11.5" fill="#6b7280">env: BUCKET_NAME=siagabantu-…</text>
+  <text x="696" y="386" font-size="11.5" fill="#6b7280">env: BUCKET_NAME, API_KEY</text>
 
   <!-- DynamoDB -->
   <rect x="1040" y="170" width="290" height="230" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
@@ -135,9 +135,9 @@
   <g font-size="13" fill="#1f2937">
     <text x="60" y="668">1  Klien kirim HTTPS + JSON, mis. POST /requests {posko, barang, jumlah, urgensi}</text>
     <text x="60" y="692">2  Function URL terima HTTPS, batasi concurrency, teruskan event (payload 2.0) ke Lambda</text>
-    <text x="60" y="716">3  Lambda validasi → PutObject (If-None-Match / If-Match) / GetObject / DeleteObject ke S3</text>
+    <text x="60" y="716">3  Lambda cek API key, validasi → PutObject (If-None-Match / If-Match) / GetObject / DeleteObject ke S3</text>
     <text x="60" y="740">4  S3 kembalikan objek JSON / hasil kondisi (412 → 409)</text>
-    <text x="60" y="764">5  Lambda bentuk respons JSON + kode status (200/201/204/400/404/409)</text>
+    <text x="60" y="764">5  Lambda bentuk respons JSON + kode status (200/201/204/400/401/404/409)</text>
     <text x="60" y="788">6  Function URL kirim respons ke klien ·  L  setiap invocation dicatat ke CloudWatch Logs</text>
   </g>
   <g font-size="12.5" fill="#374151">

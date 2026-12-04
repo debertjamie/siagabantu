@@ -43,7 +43,8 @@ run() {
   call GET "/requests/$ID" "" "";          check "Baca tanpa API key ditolak" 401 "$CODE"
   call DELETE "/requests/$ID" "" "salah";  check "Hapus dengan key salah ditolak" 401 "$CODE"
   call POST /requests '{"quantity":-1}';   check "Input tidak valid ditolak" 400 "$CODE"
-  call GET "/requests/..%2F..%2Fetc";      check "ID berbahaya ditolak" 404 "$CODE"
+  call GET "/requests/..%2F..%2Fetc";      check "Path traversal ditolak AWS" 400 "$CODE"
+  call GET "/requests/a.b";                check "ID tidak sah ditolak aplikasi" 404 "$CODE"
   call GET /requests "" ""
   [[ "$CODE" == 200 && "$BODY" != *081234567890* ]]; check "Daftar publik menyamarkan nomor HP" 0 $?
   check "Akses langsung ke S3 ditolak" 403 \

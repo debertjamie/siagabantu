@@ -1,0 +1,16 @@
+== Akun: 095562223495 | Region: us-east-1 | Role: arn:aws:iam::095562223495:role/LabRole
+[1/5] Membuat bucket siagabantu-requests-095562223495
+[2/5] Mengemas kode Lambda
+[3/5] Membuat Lambda siagabantu-requests-handler dengan LabRole
+[4/5] Membuat Function URL
+[5/5] Memberi izin publik memanggil Function URL
+
+✅ Deploy selesai
+   S3 bucket : arn:aws:s3:::siagabantu-requests-095562223495
+   Lambda    : arn:aws:lambda:us-east-1:095562223495:function:siagabantu-requests-handler
+   API URL   : https://rz2bztkt3e3h6ya7tcd7u5mvyy0xxxma.lambda-url.us-east-1.on.aws
+   API key   : tersimpan di .api_key (kirim lewat header x-api-key)
+Langkah berikutnya: ./scripts/test-api.sh
+
+Retensi log (hari):
+/aws/lambda/siagabantu-requests-handler	7
